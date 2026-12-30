@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+.swiftpm/
+.claude/
+dist/
+releases/
+# Alag app, abhi yahan shaamil nahi
+KeySound/
