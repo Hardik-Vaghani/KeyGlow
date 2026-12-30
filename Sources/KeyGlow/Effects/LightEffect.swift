@@ -13,7 +13,11 @@ enum IdleEffect: String, CaseIterable, Identifiable {
     case lighthouse = "Lighthouse", stairs = "Stairs", sos = "SOS", dim = "Stay dim"
     var id: Self { self }
 
-    static let likeKreo = Array(allCases.prefix(15)), more = Array(allCases.dropFirst(15))
+    /// Kreo ke 15 modes ka ek-light roop
+    static let likeKreo = Array(allCases.prefix(15))
+    /// Mac tab aur shortcut mein sirf yahi. Baaki effects ki chaal keys ke beech ghoomti hai, jo ek hi light par
+    /// samajh nahi aati, isliye band hain. Kisi ko wapas laana ho to bas yahan jodo.
+    static let onMac: [Self] = [.breathe, .deepBreath, .heartbeat, .candle, .lightning, .blink, .doubleBlink, .sos, .steady, .dim]
 
     /// Dikhne wala naam, wahi jo Kreo tab mein hai.
     var name: String {
@@ -152,8 +156,11 @@ enum EffectSpeed: Int, CaseIterable, Identifiable {
 extension CaseIterable where Self: Equatable {
     /// List mein agla; aakhri ke baad phir pehla.
     var next: Self {
-        let all = Array(Self.allCases)
-        return all[((all.firstIndex(of: self) ?? 0) + 1) % all.count]
+        next(in: Array(Self.allCases))
+    }
+
+    func next(in list: [Self]) -> Self {
+        list[((list.firstIndex(of: self) ?? -1) + 1) % list.count]
     }
 }
 
@@ -199,9 +206,18 @@ enum TypingEffect: String, CaseIterable, Identifiable {
     var id: Self { self }
 
     /// Dikhne wala naam, wahi jo Kreo tab mein hai.
-    var name: String { self == .pulse ? "Reactive" : rawValue }
+    var name: String {
+        switch self {
+        case .pulse: return "Reactive"
+        case .bigKeys: return "Big keys"
+        case .steady: return "Static"
+        default: return rawValue
+        }
+    }
 
     static let likeKreo: [Self] = [.ripple, .pulse, .stream]
+    /// Mac tab aur shortcut mein sirf yahi; baaki band hain, wajah `IdleEffect.onMac` jaisi.
+    static let onMac: [Self] = [.pulse, .dip, .longGlow, .hold, .heartbeat, .bigKeys, .speedGlow, .focus, .wake, .steady]
     static let perKey: [Self] = likeKreo + [.dip, .longGlow, .hold, .heartbeat, .stepUp, .random, .bigKeys]
     static let bySpeed: [Self] = [.speedGlow, .focus, .wake, .fastBreath, .combo, .steady]
 
@@ -216,7 +232,7 @@ enum TypingEffect: String, CaseIterable, Identifiable {
         case .heartbeat: return "Two beats for every key."
         case .stepUp: return "Brighter with each key, 8 steps."
         case .random: return "A new brightness for every key."
-        case .bigKeys: return "Letters glow softly, these two fully."
+        case .bigKeys: return "Space and Return glow fully, letters softly."
         case .speedGlow: return "The faster you type, the brighter."
         case .focus: return "Dims while you type, full when you stop."
         case .wake: return "On at the first key, off after 3 seconds."

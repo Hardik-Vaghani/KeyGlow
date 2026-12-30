@@ -314,17 +314,34 @@ final class ControllerTests: XCTestCase {
         c.setBrightness(40)
         c.setBrightness(0)
         // Light aur effects band the: pehli baar wahi effect chalu hota hai
-        XCTAssertEqual(c.run(.nextEffect(.typing)).name, "Ripple")
+        XCTAssertEqual(c.run(.nextEffect(.typing)).name, "Reactive")
         XCTAssertEqual(c.percent, 40)
         XCTAssertTrue(c.store.effectsOn && c.effects.isRunning)
-        XCTAssertEqual(c.run(.nextEffect(.typing)).name, "Reactive")
-        XCTAssertEqual(c.run(.nextEffect(.idle)).name, "Static")
-        XCTAssertEqual(c.store.typingEffect, .pulse)
-        for _ in TypingEffect.allCases { c.run(.nextEffect(.typing)) }
-        for _ in IdleEffect.allCases { c.run(.nextEffect(.idle)) }
-        XCTAssertEqual(c.store.typingEffect, .pulse)
-        XCTAssertEqual(SettingsStore(defaults: defaults).idleEffect, .steady)
+        XCTAssertEqual(c.run(.nextEffect(.typing)).name, "Dip")
+        XCTAssertEqual(c.run(.nextEffect(.idle)).name, "Deep breath")
+        XCTAssertEqual(c.store.typingEffect, .dip)
+        for _ in TypingEffect.onMac { c.run(.nextEffect(.typing)) }
+        for _ in IdleEffect.onMac { c.run(.nextEffect(.idle)) }
+        XCTAssertEqual(c.store.typingEffect, .dip)
+        XCTAssertEqual(SettingsStore(defaults: defaults).idleEffect, .deepBreath)
         c.effects.stop()
+    }
+
+    func testMacShowsOnlyEffectsThatSuitOneLight() {
+        XCTAssertEqual([IdleEffect.onMac.count, TypingEffect.onMac.count], [10, 10])
+        let c = BacklightController(service: MockService(), store: SettingsStore(defaults: defaults))
+        c.setBrightness(40)
+        var seen: Set<IdleEffect> = [], typed: Set<TypingEffect> = []
+        for _ in 0..<30 { c.run(.nextEffect(.idle)); c.run(.nextEffect(.typing)); seen.insert(c.store.idleEffect); typed.insert(c.store.typingEffect) }
+        XCTAssertEqual(seen, Set(IdleEffect.onMac))
+        XCTAssertEqual(typed, Set(TypingEffect.onMac))
+        c.effects.stop()
+        // Pehle se saved band effect: app sabse milta-julta wala chalati hai
+        c.store.idleEffect = .wheel
+        c.store.typingEffect = .ripple
+        let again = SettingsStore(defaults: defaults)
+        XCTAssertEqual(again.idleEffect, .breathe)
+        XCTAssertEqual(again.typingEffect, .pulse)
     }
 
     func testLevelShortcutStopsAtOffAndFull() {

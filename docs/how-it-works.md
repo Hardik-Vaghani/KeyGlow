@@ -24,7 +24,7 @@ The device accepts a single level for the whole keyboard, so a wave that starts 
 
 ### Modes taken from the Kreo Hive 98
 
-The Mac tab has one-light versions of all 15 idle and 3 key press modes, plus more effects under "More".
+One-light versions of the Kreo's modes (Wave, Circle, Ripple and so on) exist in `LightEffect.swift`, but most are switched off on the Mac: their point is movement between keys, which one light cannot show. `IdleEffect.onMac` and `TypingEffect.onMac` list what is offered; add a case there to bring one back. A saved effect that is switched off falls back to Breathing or Reactive. The Kreo tab keeps every mode.
 
 - Shortcuts: [V1 manual](https://kontrol.kreo-tech.com/downloads/hive-98-v1/manual), [V2 manual](https://kontrol.kreo-tech.com/downloads/hive-98-v2/manual)
 - Mode list and USB protocol, not from Kreo: [hivectl](https://github.com/omsingh02/hivectl)

@@ -21,7 +21,7 @@ Get the DMG from [Releases](https://github.com/Hardik-Vaghani/KeyGlow/releases).
 - Brightness from 0 to 100% in steps of 1%, in the window, the menu bar and the Touch Bar
 - Brings the light back after login and after sleep, and turns it on again if macOS switches it off
 - One effect while you are not typing, another while you type, switching by itself, at five speeds
-- On the Mac: 25 effects while you are not typing and 16 while you type, including one-light versions of the Kreo modes.
+- On the Mac: 10 effects while you are not typing and 10 while you type, all chosen to suit a keyboard with one light.
 - On the Kreo: 15 effects while idle and 3 while typing, drawn key by key, in ten colours
 - A live preview of the full keyboard for both
 
@@ -52,7 +52,7 @@ The Kreo part is tested with one Kreo Hive 98 (V1) over USB.
 
 ## Privacy
 
-KeyGlow makes no network connections and saves only its own settings. Mac effects read macOS's count of key presses, not which keys they were. The one exception is "Space and Return", which checks those two keys. For the Kreo, pressed keys are kept in memory to place the light, and are never saved or sent.
+KeyGlow makes no network connections and saves only its own settings. Mac effects read macOS's count of key presses, not which keys they were. The one exception is "Big keys", which checks those two keys. For the Kreo, pressed keys are kept in memory to place the light, and are never saved or sent.
 
 ## Known limits
 

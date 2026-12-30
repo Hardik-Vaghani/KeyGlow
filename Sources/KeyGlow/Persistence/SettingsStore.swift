@@ -77,8 +77,9 @@ final class SettingsStore: ObservableObject {
         lastOnPercent = min(max(defaults.object(forKey: Keys.lastOnPercent) as? Int ?? (saved > 0 ? saved : 50), 1), 100)
         keepLightOn = defaults.object(forKey: Keys.keepLightOn) as? Bool ?? true
         effectsOn = defaults.bool(forKey: Keys.effectsOn)
-        idleEffect = defaults.string(forKey: Keys.idleEffect).flatMap(IdleEffect.init) ?? .breathe
-        typingEffect = defaults.string(forKey: Keys.typingEffect).flatMap(TypingEffect.init) ?? .ripple
+        // Mac par band kiya hua effect saved ho to sabse seedha wala chalta hai
+        idleEffect = defaults.string(forKey: Keys.idleEffect).flatMap(IdleEffect.init).flatMap { IdleEffect.onMac.contains($0) ? $0 : nil } ?? .breathe
+        typingEffect = defaults.string(forKey: Keys.typingEffect).flatMap(TypingEffect.init).flatMap { TypingEffect.onMac.contains($0) ? $0 : nil } ?? .pulse
         effectSpeed = EffectSpeed(rawValue: defaults.integer(forKey: Keys.effectSpeed)) ?? .normal
         kreoOn = defaults.bool(forKey: Keys.kreoOn)
         kreoLook = KreoLook(idle: defaults.string(forKey: Keys.kreoIdle).flatMap(KreoIdle.init) ?? .wave,

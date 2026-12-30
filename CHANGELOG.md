@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1
+
+- The Mac tab and its shortcuts offer only the effects that suit one light: 10 idle, 10 while typing. The others are switched off, not deleted (`IdleEffect.onMac`, `TypingEffect.onMac`)
+- If a switched-off effect was selected, Breathing or Reactive is used instead
+- Kreo effects are unchanged
+
 ## 2.0
 
 Rewritten app.

@@ -22,17 +22,6 @@ private struct EffectGroup<Chips: View>: View {
     }
 }
 
-private struct MoreMenu<Items: View>: View {
-    let selected: String?
-    @ViewBuilder let items: Items
-
-    var body: some View {
-        Menu { items } label: { ChipLabel(title: (selected ?? "More") + " ▾", selected: selected != nil) }
-            .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
-            .accessibilityLabel(selected.map { "More effects, \($0) selected" } ?? "More effects")
-    }
-}
-
 struct MacEffects: View {
     let controller: BacklightController
     @ObservedObject var effects: EffectRunner
@@ -41,19 +30,12 @@ struct MacEffects: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             EffectGroup(title: EffectSlot.idle.title, detail: store.idleEffect.detail, active: effects.mode == .idle) {
-                ForEach(IdleEffect.likeKreo) { item in Chip(title: item.name, selected: item == store.idleEffect) { controller.choose(idle: item) } }
-                MoreMenu(selected: IdleEffect.more.contains(store.idleEffect) ? store.idleEffect.name : nil) {
-                    ForEach(IdleEffect.more) { item in Button(item.name) { controller.choose(idle: item) } }
-                }
+                ForEach(IdleEffect.onMac) { item in Chip(title: item.name, selected: item == store.idleEffect) { controller.choose(idle: item) } }
             }
             EffectGroup(title: EffectSlot.typing.title, detail: store.typingEffect.detail, active: effects.mode == .typing) {
-                ForEach(TypingEffect.likeKreo) { item in Chip(title: item.name, selected: item == store.typingEffect) { controller.choose(typing: item) } }
-                MoreMenu(selected: TypingEffect.likeKreo.contains(store.typingEffect) ? nil : store.typingEffect.name) {
-                    Section("Every key press") { ForEach(TypingEffect.perKey.dropFirst(3)) { item in Button(item.name) { controller.choose(typing: item) } } }
-                    Section("How fast you type") { ForEach(TypingEffect.bySpeed) { item in Button(item.name) { controller.choose(typing: item) } } }
-                }
+                ForEach(TypingEffect.onMac) { item in Chip(title: item.name, selected: item == store.typingEffect) { controller.choose(typing: item) } }
             }
-            Text("This keyboard has one white light, so all its keys glow together.")
+            Text("This keyboard has one white light, so only effects that suit it are shown.")
                 .font(.system(size: 12)).foregroundStyle(Theme.faint)
         }
     }

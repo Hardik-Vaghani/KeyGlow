@@ -198,9 +198,9 @@ final class BacklightController: ObservableObject {
         if !store.effectsOn {
             store.effectsOn = true
         } else if slot == .idle {
-            store.idleEffect = store.idleEffect.next
+            store.idleEffect = store.idleEffect.next(in: IdleEffect.onMac)
         } else {
-            store.typingEffect = store.typingEffect.next
+            store.typingEffect = store.typingEffect.next(in: TypingEffect.onMac)
         }
         updateEffects()
         if slot == .idle { effects.showIdle() }
