@@ -85,3 +85,7 @@ KEYGLOW_HARDWARE_TEST=1 swift test --filter HardwareTests
 ## Credits
 
 Kreo Hive 98 key positions and USB protocol come from [hivectl](https://github.com/omsingh02/hivectl) by Om Singh (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). KeyGlow is not made or endorsed by Kreo or Apple.
+
+## License
+
+[MIT](LICENSE). The parts from hivectl keep their own MIT notice.
